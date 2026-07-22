@@ -486,7 +486,7 @@ The Lambda will route it through Textract automatically based on the `.pdf` exte
 
 > Textract handles both text-based PDFs (where text is stored as characters) and scanned PDFs (where pages are images). A plain PDF parser would return empty text on scanned pages — Textract uses OCR to handle both.
 
-![cloudwatch-logs-2](./images/cloudwatch/cloudwatch-logs-2.png.png)
+![cloudwatch-logs-2](./images/cloudwatch/cloudwatch-logs-2.png)
 
 ![dynamodb-2](./images/dynamodb/dynamodb-2.png)
 
