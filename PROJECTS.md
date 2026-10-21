@@ -358,16 +358,16 @@ _Production-grade, highly available web stack — multi-AZ compute, managed data
 
 ```mermaid
 graph TD
-    A[Internet] --> B["Route53\napex + www A alias records → ALB"]
-    B --> C["ACM\nTLS certificate, DNS-validated via Route53"]
-    C --> D["WAF\nRegional Web ACL - rate limiting, SQLi, common exploits"]
-    D --> E["ALB\nPublic subnets, multi-AZ, HTTP→HTTPS redirect, HTTPS:443"]
-    E --> F["ASG / EC2\nPrivate subnets - nginx + psql client"]
-    F --> G["RDS PostgreSQL\ndatabase subnets, multi-AZ"]
-    F --> H["DynamoDB\nPAY_PER_REQUEST"]
-    F --> I["EFS\nshared filesystem, /mnt/efs"]
-    F --> J["CloudWatch\nmetrics, logs, alarms, dashboard"]
-    J --> K["SNS → Email\nalerts on ALARM + OK"]
+    A[Internet] --> B[Route53]
+    B --> C[ACM\nTLS]
+    C --> D[WAF]
+    D --> E[ALB\nmulti-AZ]
+    E --> F[ASG / EC2\nPrivate Subnets]
+    F --> G[RDS PostgreSQL\nmulti-AZ]
+    F --> H[DynamoDB]
+    F --> I[EFS\nShared Storage]
+    F --> J[CloudWatch\nAlarms + Dashboard]
+    J --> K[SNS\nEmail Alerts]
 ```
 
 </td>
@@ -443,13 +443,13 @@ _Production-ready Kubernetes platform on Amazon EKS with managed node groups, Ga
 <td width="60%" style="border: 2px solid #326CE5; padding: 15px; vertical-align: middle; text-align: center;">
 
 ```mermaid
-graph TD
-    A[Internet] --> B[Network Load Balancer]
-    B --> C[Envoy Gateway]
-    C --> D[Gateway API]
-    D --> E[Kubernetes Services]
+graph LR
+    A[Internet] --> B[NLB]
+    B --> C[Envoy\nGateway]
+    C --> D[Gateway\nAPI]
+    D --> E[K8s\nServices]
     E --> F[Pods]
-    F --> G[Amazon EKS]
+    F --> G[EKS]
 ```
 
 </td>
@@ -504,7 +504,7 @@ graph TD
 
 <table border="1" cellpadding="15" cellspacing="0" style="border-collapse: collapse; width: 100%; border: 2px solid #28A745;">
 <tr>
-<td width="30%" style="border: 2px solid #28A745; padding: 20px; vertical-align: top;">
+<td width="45%" style="border: 2px solid #28A745; padding: 20px; vertical-align: top;">
 
 **[aws-github-runners](https://github.com/atkaridarshan04/aws-github-runners)**
 
@@ -520,19 +520,57 @@ _Terraform + Packer blueprint for self-hosted, ephemeral GitHub Actions runners 
 - Portable across any repo or stack
 
 </td>
-<td width="60%" style="border: 2px solid #28A745; padding: 15px; vertical-align: middle; text-align: center;">
+<td width="55%" style="border: 2px solid #28A745; padding: 15px; vertical-align: middle; text-align: center;">
 
 ```mermaid
-graph TD
-    A[GitHub Actions Job Queued] --> B[Lambda\nWebhook Handler]
-    B --> C[SQS Queue]
-    C --> D[Lambda\nRunner Scaler]
-    D --> E[EC2 Spot Instance\nCustom Packer AMI]
-    E --> F[GitHub Runner Agent\nRegisters + Runs Job]
-    F --> G[Job Complete\nRunner Terminates]
+graph LR
+    A[Job Queued] --> B[Lambda\nWebhook]
+    B --> C[SQS]
+    C --> D[Lambda\nScaler]
+    D --> E[EC2 Spot\nPacker AMI]
+    E --> F[Runner\nRegisters]
+    F --> G[Job Done\nTerminates]
 ```
 
 </td>
 </tr>
 </table>
 
+
+---
+
+### 🔐 EKS RDS Credential Patterns
+
+<table border="1" cellpadding="15" cellspacing="0" style="border-collapse: collapse; width: 100%; border: 2px solid #FF5252;">
+<tr>
+<td width="40%" style="border: 2px solid #FF5252; padding: 20px; vertical-align: top;">
+
+**[eks-rds-credential-patterns](https://github.com/atkaridarshan04/eks-rds-credential-patterns)**
+
+![Advanced](https://img.shields.io/badge/Advanced-F44336?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?logo=terraform&logoColor=white&style=flat-square)
+
+_Reference implementation of RDS credential management on EKS — role split, SCRAM-hashed passwords, and zero-downtime rotation_
+
+- Migrator/app role split (DDL vs DML)
+- SCRAM-hashed passwords — never plaintext in state or logs
+- EKS Pod Identity for pod-level IAM
+- External Secrets Operator (ESO) + Reloader
+- Terraform-driven scheduled credential rotation
+- GitHub Actions rotate workflow
+
+</td>
+<td width="60%" style="border: 2px solid #FF5252; padding: 15px; vertical-align: middle; text-align: center;">
+
+```mermaid
+graph LR
+    A[GitHub Actions\nSchedule] --> B[Terraform\nRotate]
+    B --> C[Secrets\nManager]
+    C --> D[ESO\nSync]
+    D --> E[Reloader\nRestart]
+    E --> F[App Pod\nPod Identity]
+    F --> G[RDS\nPostgres]
+```
+
+</td>
+</tr>
+</table>
