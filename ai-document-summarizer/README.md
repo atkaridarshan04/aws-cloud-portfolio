@@ -37,7 +37,12 @@ A fully serverless document processing backend where:
 
 ## 🏗️ Architecture
 
-![Architecture Diagram](./docs/images/architectures/ai-document-summarizer-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/architectures/architecture-dark.svg">
+  <img src="./docs/images/architectures/architecture-light.svg" alt="Architecture: Upload a document, get back a short summary">
+</picture>
+
+[Open the diagram in full size](./docs/images/architectures/architecture-full.png)
 
 <!-- ```
 User uploads document (.pdf / .txt)

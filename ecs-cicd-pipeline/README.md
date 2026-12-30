@@ -8,7 +8,12 @@ This project demonstrates a **complete CI/CD pipeline** for containerized applic
 
 <div align="center">
 
-![ECS CI/CD Architecture](./docs/assets/architecture/ecs_cicd_architecture_light.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture/architecture-dark.svg">
+  <img src="./docs/assets/architecture/architecture-light.svg" alt="Architecture: Push code, and the new version goes live with no downtime">
+</picture>
+
+[Open the diagram in full size](./docs/assets/architecture/architecture-full.png)
 
 </div>
 

@@ -36,7 +36,12 @@ A serverless multi-tenant API backend where:
 
 ## 🏗️ Architecture
 
-![Architecture Diagram](./docs/images/architecture/serverless-auth-api-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/architecture/architecture-dark.svg">
+  <img src="./docs/images/architecture/architecture-light.svg" alt="Architecture: The login token decides whose data you can see">
+</picture>
+
+[Open the diagram in full size](./docs/images/architecture/architecture-full.png)
 
 <!-- ```
 User (browser / mobile / curl)

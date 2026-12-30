@@ -36,7 +36,12 @@ A serverless, event-driven backend that processes customer orders through a pipe
 
 ## 🏗️ Architecture
 
-![architecture](./docs/images/architecture/order-pipeline-architecture-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/architecture/architecture-dark.svg">
+  <img src="./docs/images/architecture/architecture-light.svg" alt="Architecture: One order, three jobs: if one fails, the others keep going">
+</picture>
+
+[Open the diagram in full size](./docs/images/architecture/architecture-full.png)
 
 <!-- ```
 Customer

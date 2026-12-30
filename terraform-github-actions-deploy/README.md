@@ -4,7 +4,12 @@ Complete CI/CD automation pipeline for AWS infrastructure deployment and applica
 
 ## 🏗️ Architecture Overview
 
-![Architecture Diagram](./assets/architecture/tgad_architecture_light.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture/architecture-dark.svg">
+  <img src="./assets/architecture/architecture-light.svg" alt="Architecture: GitHub deploys to AWS without storing any AWS keys">
+</picture>
+
+[Open the diagram in full size](./assets/architecture/architecture-full.png)
 
 This project implements a modern DevOps automation pipeline with:
 - **Infrastructure as Code** using Terraform with remote state

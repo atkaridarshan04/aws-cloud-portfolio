@@ -31,7 +31,12 @@ A serverless Kubernetes deployment where:
 
 ## 🏗️ Architecture
 
-![eks-farget-alb-architecture](./images/architecture/eks-farget-alb-architecture-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./images/architecture/architecture-dark.svg">
+  <img src="./images/architecture/architecture-light.svg" alt="Architecture: Kubernetes with no servers to look after">
+</picture>
+
+[Open the diagram in full size](./images/architecture/architecture-full.png)
 
 ---
 

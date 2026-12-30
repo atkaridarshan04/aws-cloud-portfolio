@@ -27,7 +27,10 @@ _Event-driven serverless application with API Gateway and Lambda_
 </td>
 <td width="60%" style="border: 2px solid #FF6B35; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./serverless-url-shortener/docs/images/architecture/serverless-url-shorterner-architecture-light.png" alt="Serverless Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./serverless-url-shortener/docs/images/architecture/architecture-dark.svg">
+  <img src="./serverless-url-shortener/docs/images/architecture/architecture-light.svg" alt="Serverless Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -56,7 +59,10 @@ _JWT-based authentication and tenant-isolated data access using Cognito, API Gat
 </td>
 <td width="60%" style="border: 2px solid #7B42BC; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./serverless-auth-api/docs/images/architecture/serverless-auth-api-dark.png" alt="Serverless Auth API Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./serverless-auth-api/docs/images/architecture/architecture-dark.svg">
+  <img src="./serverless-auth-api/docs/images/architecture/architecture-light.svg" alt="Serverless Auth API Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -86,7 +92,10 @@ _Decoupled, resilient order processing system using SNS fan-out, SQS buffering, 
 </td>
 <td width="60%" style="border: 2px solid #E8A838; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./event-driven-order-pipeline/docs/images/architecture/order-pipeline-architecture-light.png" alt="Event-Driven Order Pipeline Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./event-driven-order-pipeline/docs/images/architecture/architecture-dark.svg">
+  <img src="./event-driven-order-pipeline/docs/images/architecture/architecture-light.svg" alt="Event-Driven Order Pipeline Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -116,7 +125,10 @@ _Live kitchen order display using Kinesis Data Streams, Lambda, DynamoDB, and We
 </td>
 <td width="60%" style="border: 2px solid #00BCD4; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./realtime-streaming-dashboard/docs/assets/architectures/realtime-streaming-dashboard-dark.png" alt="Real-Time Streaming Dashboard Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./realtime-streaming-dashboard/docs/assets/architectures/architecture-dark.svg">
+  <img src="./realtime-streaming-dashboard/docs/assets/architectures/architecture-light.svg" alt="Real-Time Streaming Dashboard Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -147,7 +159,10 @@ _Private S3 bucket with CloudFront CDN and WAF protection_
 </td>
 <td width="60%" style="border: 2px solid #4A90E2; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./secure-static-hosting/docs/images/architecture/s3-cloudfront-architecture.png" alt="Secure Static Hosting Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./secure-static-hosting/docs/images/architecture/architecture-dark.svg">
+  <img src="./secure-static-hosting/docs/images/architecture/architecture-light.svg" alt="Secure Static Hosting Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -175,7 +190,10 @@ _Production-style 3-tier web application with Auto Scaling and Load Balancing_
 </td>
 <td width="60%" style="border: 2px solid #FF9900; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./3tier-ha-app/docs/images/architecture/vpc-auto-scaling-architecture.png" alt="3-Tier Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./3tier-ha-app/docs/images/architecture/architecture-dark.svg">
+  <img src="./3tier-ha-app/docs/images/architecture/architecture-light.svg" alt="3-Tier Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -205,7 +223,10 @@ _Continuous compliance monitoring with automatic remediation using AWS Config, E
 </td>
 <td width="60%" style="border: 2px solid #FF5252; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./infra-drift-detection/docs/images/architectures/infra-drift-detection-light.png" alt="Infrastructure Drift Detection Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./infra-drift-detection/docs/images/architectures/architecture-dark.svg">
+  <img src="./infra-drift-detection/docs/images/architectures/architecture-light.svg" alt="Infrastructure Drift Detection Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -236,7 +257,10 @@ _Event-driven document processing pipeline using S3 triggers, Textract, and Amaz
 </td>
 <td width="60%" style="border: 2px solid #FF9900; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./ai-document-summarizer/docs/images/architectures/ai-document-summarizer-dark.png" alt="AI Document Summarizer Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./ai-document-summarizer/docs/images/architectures/architecture-dark.svg">
+  <img src="./ai-document-summarizer/docs/images/architectures/architecture-light.svg" alt="AI Document Summarizer Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -265,7 +289,10 @@ _Automated container deployment with ECS and CodePipeline_
 </td>
 <td width="60%" style="border: 2px solid #D24939; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./ecs-cicd-pipeline/docs/assets/architecture/ecs_cicd_architecture_light.png" alt="ECS CI/CD Pipeline Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./ecs-cicd-pipeline/docs/assets/architecture/architecture-dark.svg">
+  <img src="./ecs-cicd-pipeline/docs/assets/architecture/architecture-light.svg" alt="ECS CI/CD Pipeline Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -293,7 +320,10 @@ _Complete CI/CD automation with Terraform, GitHub Actions, and OIDC_
 </td>
 <td width="60%" style="border: 2px solid #28A745; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./terraform-github-actions-deploy/assets/architecture/tgad_architecture_light.png" alt="Terraform GitHub Actions Deploy Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./terraform-github-actions-deploy/assets/architecture/architecture-dark.svg">
+  <img src="./terraform-github-actions-deploy/assets/architecture/architecture-light.svg" alt="Terraform GitHub Actions Deploy Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -321,7 +351,10 @@ _Serverless Kubernetes with EKS Fargate and Application Load Balancer_
 </td>
 <td width="60%" style="border: 2px solid #326CE5; padding: 15px; vertical-align: middle; text-align: center;">
 
-<img src="./eks-fargate-deployment/images/architecture/eks-farget-alb-architecture-dark.png" alt="EKS Fargate Deployment Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./eks-fargate-deployment/images/architecture/architecture-dark.svg">
+  <img src="./eks-fargate-deployment/images/architecture/architecture-light.svg" alt="EKS Fargate Deployment Architecture" width="100%">
+</picture>
 
 </td>
 </tr>
