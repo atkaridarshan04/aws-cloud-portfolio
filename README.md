@@ -1,100 +1,60 @@
-# ☁️ AWS Cloud Portfolio
+# AWS Cloud Portfolio
 
-<div align="center">
+17 AWS projects, from a small serverless app to full EC2, ECS and EKS platforms. All of them are built with Terraform, and each has its own guide.
 
-![Projects](https://img.shields.io/badge/Projects-17-blue?style=flat-square)
-![Services](https://img.shields.io/badge/AWS%20Services-30%2B-232F3E?style=flat-square)
-[![AWS](https://img.shields.io/badge/AWS-FF9900?logo=amazon-aws&logoColor=white)](https://aws.amazon.com/)
-[![Terraform](https://img.shields.io/badge/Terraform-7B42BC?logo=terraform&logoColor=white)](https://www.terraform.io/)
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg">
+  <img src="./assets/overview-light.svg" alt="How the AWS builds fit together: users come in through Route 53, WAF and CloudFront, the app runs as functions, containers or servers, and the data stays in managed services" width="100%">
+</picture>
 
-_A comprehensive collection of differently architectured AWS cloud solutions_
+Each project uses some of these parts. [Open the diagram in full size](./assets/overview-full.png), or [see the diagram of every project](./PROJECTS.md).
 
-</div>
+## Platforms
 
----
+The larger projects. Each one has its own repository.
 
-## 🎯 Overview
+| Project | What it does | Main services |
+|---|---|---|
+| [EC2 platform](https://github.com/atkaridarshan04/terraform-aws-ec2-platform) | A web app on servers in two zones. Broken servers are replaced, and more start when it is busy. | EC2, Auto Scaling, RDS, EFS, WAF |
+| [ECS platform](https://github.com/atkaridarshan04/terraform-aws-container-platform) | Containers in two zones, behind HTTPS and a firewall. More start when the load goes up. | ECS Fargate, ECR, RDS, WAF |
+| [EKS platform](https://github.com/atkaridarshan04/terraform-aws-kubernetes-platform) | A Kubernetes cluster in two zones, with one way in and certificates that renew themselves. | EKS, Envoy Gateway, cert-manager |
+| [ClusterPilot](https://github.com/atkaridarshan04/clusterpilot) | An EKS platform with an AI agent that answers questions about the live cluster. | EKS, Argo CD, MCP, CloudWatch |
+| [GitHub runners on Spot](https://github.com/atkaridarshan04/aws-github-runners) | Every CI job gets a fresh, cheap server that is gone when the job ends. | EC2 Spot, Packer, GitHub Actions |
+| [Database passwords on EKS](https://github.com/atkaridarshan04/eks-rds-credential-patterns) | Changes the database password without touching the app, and never stores it in Terraform state. | EKS, RDS, Secrets Manager |
 
-Central portfolio and showcase for AWS cloud engineering projects. Each project includes architecture diagrams, Terraform IaC, deployment docs, and production-inspired AWS patterns.
+## Serverless and AI
 
-> Projects are ordered from foundational to advanced within each group.
+| Project | What it does | Main services |
+|---|---|---|
+| [Order pipeline](./event-driven-order-pipeline) | Orders fan out to separate queues, so one failure does not stop the rest. | SNS, SQS, Lambda, SES |
+| [Login and multi-tenant API](./serverless-auth-api) | Signs people in, and the login token decides whose data a request reads. | Cognito, API Gateway, Lambda |
+| [Live streaming dashboard](./realtime-streaming-dashboard) | A kitchen order screen that updates by itself as orders come in. | Kinesis, WebSocket API, Lambda |
+| [AI document summarizer](./ai-document-summarizer) | Reads an uploaded document and writes a summary of it. | Textract, Bedrock, Lambda |
+| [URL shortener](./serverless-url-shortener) | A small serverless app, and the easiest one to start with. | API Gateway, Lambda, DynamoDB |
 
----
+## Hosting and compliance
 
-## 🗺️ Project Index
+| Project | What it does | Main services |
+|---|---|---|
+| [Three-tier app](./3tier-ha-app) | A web app behind a load balancer that adds and removes servers by itself. | ALB, Auto Scaling, EC2 |
+| [Drift detection](./infra-drift-detection) | Spots a setting that was changed by hand, and puts it back. | Config, EventBridge, Lambda |
+| [Secure static hosting](./secure-static-hosting) | A private bucket served through a CDN, with a firewall in front. | S3, CloudFront, WAF |
 
-### ☁️ Serverless & APIs
+## Containers and delivery
 
-| Project | Level | Core Services | Use Case |
-|---------|-------|---------------|----------|
-| [Serverless URL Shortener](./serverless-url-shortener) | 🟢 Beginner | Lambda, API Gateway, DynamoDB | Event-driven serverless |
-| [Serverless Auth + Multi-Tenant API](./serverless-auth-api) | 🔴 Advanced | Cognito, Lambda, DynamoDB | Multi-tenant auth |
-| [Event-Driven Order Pipeline](./event-driven-order-pipeline) | 🟠 Intermediate | SNS, SQS, Lambda, SES | Async messaging + DLQ |
-| [Real-Time Streaming Dashboard](./realtime-streaming-dashboard) | 🔴 Advanced | Kinesis, WebSocket, Lambda | Real-time data streaming |
+| Project | What it does | Main services |
+|---|---|---|
+| [ECS pipeline](./ecs-cicd-pipeline) | Builds a container and rolls it out on every push. | CodePipeline, CodeBuild, ECS |
+| [Terraform with GitHub Actions](./terraform-github-actions-deploy) | Runs infrastructure changes from GitHub, with no long-lived AWS keys. | GitHub Actions, OIDC, Terraform |
+| [EKS on Fargate](./eks-fargate-deployment) | Runs Kubernetes apps without managing any servers. | EKS, Fargate, ALB |
 
-### 🏗️ Infrastructure & Hosting
+## Where to start
 
-| Project | Level | Core Services | Use Case |
-|---------|-------|---------------|----------|
-| [Secure Static Hosting](./secure-static-hosting) | 🟢 Beginner | S3, CloudFront, WAF | CDN + edge security |
-| [3-Tier HA Application](./3tier-ha-app) | 🟠 Intermediate | ALB, Auto Scaling, EC2 | HA web application |
-| [Infrastructure Drift Detection](./infra-drift-detection) | 🔴 Advanced | Config, EventBridge, Lambda | Compliance automation |
+- **New to AWS:** the [URL shortener](./serverless-url-shortener) or [secure static hosting](./secure-static-hosting).
+- **Looking for a full setup:** the [EC2](https://github.com/atkaridarshan04/terraform-aws-ec2-platform), [ECS](https://github.com/atkaridarshan04/terraform-aws-container-platform) or [EKS](https://github.com/atkaridarshan04/terraform-aws-kubernetes-platform) platform.
 
-### 🤖 AI & Machine Learning
+These projects create real AWS resources that cost money. Remove them with `terraform destroy` when you are done.
 
-| Project | Level | Core Services | Use Case |
-|---------|-------|---------------|----------|
-| [AI Document Summarizer](./ai-document-summarizer) | 🟠 Intermediate | Bedrock, Textract, Lambda | AI document processing |
+## License
 
-### 🚢 Containers & CI/CD
-
-| Project | Level | Core Services | Use Case |
-|---------|-------|---------------|----------|
-| [ECS CI/CD Pipeline](./ecs-cicd-pipeline) | 🟠 Intermediate | ECS, CodePipeline | Container automation |
-| [Terraform + GitHub Actions Deploy](./terraform-github-actions-deploy) | 🟠 Intermediate | Terraform, OIDC | IaC CI/CD |
-| [EKS Fargate Deployment](./eks-fargate-deployment) | 🔴 Advanced | EKS, Fargate, ALB | Serverless Kubernetes |
-
----
-
-## 🏭 Terraform AWS Platforms
-
-Production-grade, standalone Terraform platforms — each in its own repository.
-
-| Project | Core Services | Use Case |
-|---------|---------------|----------|
-| [terraform-aws-ec2-platform](https://github.com/atkaridarshan04/terraform-aws-ec2-platform) | ALB, ASG, RDS, WAF, EFS, CloudWatch | Production EC2 reference platform |
-| [terraform-aws-container-platform](https://github.com/atkaridarshan04/terraform-aws-container-platform) | ECS Fargate, ALB, ECR, RDS, WAF | Production container platform |
-| [terraform-aws-kubernetes-platform](https://github.com/atkaridarshan04/terraform-aws-kubernetes-platform) | EKS, Gateway API, Envoy, cert-manager | Production Kubernetes platform |
-| [clusterpilot](https://github.com/atkaridarshan04/clusterpilot) | EKS, ArgoCD, Pod Identity, MCP, Streamlit | EKS platform + AI cluster agent |
-| [aws-github-runners](https://github.com/atkaridarshan04/aws-github-runners) | EC2 Spot, Packer, Terraform, GitHub Actions | Self-hosted ephemeral CI runners |
-| [eks-rds-credential-patterns](https://github.com/atkaridarshan04/eks-rds-credential-patterns) | EKS Pod Identity, ESO, RDS, Secrets Manager | Secure DB credential management |
-
-> For detailed project descriptions and architecture diagrams, see [PROJECTS.md](./PROJECTS.md).
-
----
-
-## 🛠️ Skills Demonstrated
-
-| Domain | Skills |
-|--------|--------|
-| **Cloud Architecture** | High Availability, Event-Driven Systems, Serverless Design, Distributed Systems |
-| **Infrastructure as Code** | Terraform, State Management, Modular Design |
-| **DevOps & CI/CD** | GitHub Actions, CodePipeline, Containerization, OIDC |
-| **Security & Identity** | IAM, Cognito, WAF, Multi-Tenant Architectures |
-| **Containers & Kubernetes** | ECS, EKS, Fargate, ALB Ingress Controller, IRSA, Pod Identity |
-| **AI & Machine Learning** | Amazon Bedrock (Claude), Textract, Event-Driven ML Pipelines |
-| **Streaming & Messaging** | Kinesis Data Streams, SNS, SQS, WebSocket API, DLQ |
-
----
-
-## 📄 License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
-<div align="center">
-
-**⭐ Star this repository if you find it helpful!**
-
-</div>
+[MIT](LICENSE)
