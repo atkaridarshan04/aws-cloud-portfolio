@@ -44,7 +44,12 @@ When any of these rules are violated — whether by a human change, a Terraform 
 
 ## 🏗️ Architecture
 
-![architecture](./docs/images/architectures/infra-drift-detection-light.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/architectures/architecture-dark.svg">
+  <img src="./docs/images/architectures/architecture-light.svg" alt="Architecture: A risky change is found, fixed and reported automatically">
+</picture>
+
+[Open the diagram in full size](./docs/images/architectures/architecture-full.png)
 <!-- 
 ```
 AWS Config

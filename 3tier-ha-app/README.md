@@ -39,9 +39,12 @@ This repo includes two end-to-end deployment paths:
 
 ## 🏗️ Architecture
 
-![vpc-auto-scaling-architecture](./docs/images/architecture/vpc-auto-scaling-architecture.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/architecture/architecture-dark.svg">
+  <img src="./docs/images/architecture/architecture-light.svg" alt="Architecture: The app keeps running if a server or a whole zone fails">
+</picture>
 
-![architecture](./docs/images/architecture/architecture.png)
+[Open the diagram in full size](./docs/images/architecture/architecture-full.png)
 
 ---
 

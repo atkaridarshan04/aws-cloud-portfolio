@@ -30,7 +30,12 @@ A serverless URL shortener where:
 
 ## 🏗️ Architecture
 
-![url-shortener-architecture](./docs/images/architecture/serverless-url-shorterner-architecture-light.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/architecture/architecture-dark.svg">
+  <img src="./docs/images/architecture/architecture-light.svg" alt="Architecture: A long link goes in, a short link comes out">
+</picture>
+
+[Open the diagram in full size](./docs/images/architecture/architecture-full.png)
 
 ---
 

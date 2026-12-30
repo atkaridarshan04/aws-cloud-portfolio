@@ -37,7 +37,12 @@ This repo includes two end-to-end deployment paths:
 
 ## 🏗️ Architecture
 
-![s3-cloudfront-architecture](./docs/images/architecture/s3-cloudfront-architecture.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/architecture/architecture-dark.svg">
+  <img src="./docs/images/architecture/architecture-light.svg" alt="Architecture: The only way to the files is through CloudFront">
+</picture>
+
+[Open the diagram in full size](./docs/images/architecture/architecture-full.png)
 
 ---
 

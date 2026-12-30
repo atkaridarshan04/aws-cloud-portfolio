@@ -44,7 +44,12 @@ A restaurant receives orders from multiple channels simultaneously. The kitchen 
 
 ## 🏗️ Architecture
 
-![architecture](./docs/assets/architectures/realtime-streaming-dashboard-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architectures/architecture-dark.svg">
+  <img src="./docs/assets/architectures/architecture-light.svg" alt="Architecture: A new order shows up on every kitchen screen by itself">
+</picture>
+
+[Open the diagram in full size](./docs/assets/architectures/architecture-full.png)
 
 <!-- ```
 Order Producer (POS / delivery app / script)
