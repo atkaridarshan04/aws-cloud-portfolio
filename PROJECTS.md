@@ -389,19 +389,10 @@ _Production-grade, highly available web stack — multi-AZ compute, managed data
 </td>
 <td width="60%" style="border: 2px solid #7B42BC; padding: 15px; vertical-align: middle; text-align: center;">
 
-```mermaid
-graph TD
-    A[Internet] --> B[Route53]
-    B --> C[ACM\nTLS]
-    C --> D[WAF]
-    D --> E[ALB\nmulti-AZ]
-    E --> F[ASG / EC2\nPrivate Subnets]
-    F --> G[RDS PostgreSQL\nmulti-AZ]
-    F --> H[DynamoDB]
-    F --> I[EFS\nShared Storage]
-    F --> J[CloudWatch\nAlarms + Dashboard]
-    J --> K[SNS\nEmail Alerts]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/platforms/terraform-aws-ec2-platform-dark.svg">
+  <img src="./assets/platforms/terraform-aws-ec2-platform-light.svg" alt="Architecture: A web app that keeps running when a server fails, and adds servers when it is busy" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -433,17 +424,10 @@ _Production-ready AWS container platform using ECS Fargate with networking, secu
 </td>
 <td width="60%" style="border: 2px solid #FF9900; padding: 15px; vertical-align: middle; text-align: center;">
 
-```mermaid
-graph TD
-    A[Internet] --> B[Route53]
-    B --> C[WAF]
-    C --> D["ALB (HTTPS)"]
-    D --> E[ECS Fargate Service]
-    E --> F[ECR]
-    E --> G[Secrets Manager]
-    E --> H[RDS MySQL]
-    E --> I[DynamoDB]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/platforms/terraform-aws-container-platform-dark.svg">
+  <img src="./assets/platforms/terraform-aws-container-platform-light.svg" alt="Architecture: Containers in two zones that scale by themselves, with no servers to manage" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -475,15 +459,10 @@ _Production-ready Kubernetes platform on Amazon EKS with managed node groups, Ga
 </td>
 <td width="60%" style="border: 2px solid #326CE5; padding: 15px; vertical-align: middle; text-align: center;">
 
-```mermaid
-graph LR
-    A[Internet] --> B[NLB]
-    B --> C[Envoy\nGateway]
-    C --> D[Gateway\nAPI]
-    D --> E[K8s\nServices]
-    E --> F[Pods]
-    F --> G[EKS]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/platforms/terraform-aws-kubernetes-platform-dark.svg">
+  <img src="./assets/platforms/terraform-aws-kubernetes-platform-light.svg" alt="Architecture: A Kubernetes cluster across two zones, with one way in and automatic HTTPS" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -555,15 +534,10 @@ _Terraform + Packer blueprint for self-hosted, ephemeral GitHub Actions runners 
 </td>
 <td width="55%" style="border: 2px solid #28A745; padding: 15px; vertical-align: middle; text-align: center;">
 
-```mermaid
-graph LR
-    A[Job Queued] --> B[Lambda\nWebhook]
-    B --> C[SQS]
-    C --> D[Lambda\nScaler]
-    D --> E[EC2 Spot\nPacker AMI]
-    E --> F[Runner\nRegisters]
-    F --> G[Job Done\nTerminates]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/platforms/aws-github-runners-dark.svg">
+  <img src="./assets/platforms/aws-github-runners-light.svg" alt="Architecture: Every job gets a new server, which is deleted after it" width="100%">
+</picture>
 
 </td>
 </tr>
@@ -594,15 +568,10 @@ _Reference implementation of RDS credential management on EKS — role split, SC
 </td>
 <td width="60%" style="border: 2px solid #FF5252; padding: 15px; vertical-align: middle; text-align: center;">
 
-```mermaid
-graph LR
-    A[GitHub Actions\nSchedule] --> B[Terraform\nRotate]
-    B --> C[Secrets\nManager]
-    C --> D[ESO\nSync]
-    D --> E[Reloader\nRestart]
-    E --> F[App Pod\nPod Identity]
-    F --> G[RDS\nPostgres]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/platforms/eks-rds-credential-patterns-dark.svg">
+  <img src="./assets/platforms/eks-rds-credential-patterns-light.svg" alt="Architecture: Change the database password without touching the app" width="100%">
+</picture>
 
 </td>
 </tr>
