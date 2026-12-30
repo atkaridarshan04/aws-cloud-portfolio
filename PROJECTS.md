@@ -73,18 +73,10 @@ An EKS platform with an AI agent that answers questions about the live cluster.
 
 `EKS` `Argo CD` `MCP` `CloudWatch`
 
-```mermaid
-graph TD
-    A[User] --> B[Streamlit Chat Agent]
-    B --> C[AWS eks-mcp-server]
-    C --> D[Live EKS Cluster State]
-    C --> E[CloudWatch History]
-    F[GitHub Actions CI] --> G[checkov / tflint]
-    F --> H[Terraform Apply via OIDC]
-    H --> I[EKS Cluster]
-    I --> J[ArgoCD GitOps]
-    J --> K[App Deployments]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/platforms/clusterpilot-dark.svg">
+  <img src="./assets/platforms/clusterpilot-light.svg" alt="Architecture of ClusterPilot: An EKS platform with an AI agent that answers questions about the live cluster." width="100%">
+</picture>
 
 **Good to know**
 
